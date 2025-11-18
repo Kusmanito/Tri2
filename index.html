@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OnlineEdu — Платформа обучения</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>OnlineEdu — Панель преподавателя</h1>
+</header>
+
+<section class="section">
+  <h2>Управление курсами</h2>
+  <div class="card">
+    <p>Создать новый курс:</p>
+    <input id="newCourse" placeholder="Название курса">
+    <button onclick="addCourse()">Создать</button>
+  </div>
+  <h3>Существующие курсы</h3>
+  <ul id="courseList">
+    <li>Frontend Development</li>
+    <li>Python для начинающих</li>
+  </ul>
+</section>
+
+<footer>© 2025 OnlineEdu</footer>
+
+<script>
+function addCourse(){
+  const input=document.getElementById("newCourse");
+  const value=input.value.trim();
+  if(value){
+    const li=document.createElement("li");
+    li.textContent=value;
+    document.getElementById("courseList").appendChild(li);
+    input.value="";
+  }
+}
+</script>
+</body>
+</html>
